@@ -1,0 +1,17 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node (only the dev tooling uses Node; there are no dependencies to install)
+node_modules/
+npm-debug.log*
+
+# Local build / packaging artifacts
+*.zip
+*.tar.gz
+
+# Internal note kept out of the public repo (screenshots themselves are committed)
+docs/screenshots/HOW-TO-CAPTURE.md
