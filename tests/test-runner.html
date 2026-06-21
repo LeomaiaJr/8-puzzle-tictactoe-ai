@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Search Lab — Unit Tests</title>
+  <link rel="stylesheet" href="../css/theme.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <style>
+    .test-wrap { max-width: 820px; margin: 0 auto; padding: 40px 20px; }
+    .summary { font-family: var(--mono); font-size: 1.1rem; margin: 18px 0 24px; padding: 16px 20px;
+               border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+    .summary.pass { color: var(--good); } .summary.fail { color: var(--bad); }
+    .suite { margin-bottom: 18px; }
+    .suite h3 { margin: 0 0 8px; font-size: 1rem; }
+    .case { font-family: var(--mono); font-size: .86rem; padding: 4px 0; padding-left: 22px; position: relative; }
+    .case.ok { color: var(--text-dim); }
+    .case.ok::before { content: '✓'; color: var(--good); position: absolute; left: 0; }
+    .case.bad { color: var(--bad); }
+    .case.bad::before { content: '✗'; position: absolute; left: 0; }
+    .case .err { display: block; color: var(--bad); padding-left: 4px; opacity: .85; }
+  </style>
+</head>
+<body>
+  <div class="test-wrap">
+    <h1>Unit Tests</h1>
+    <p style="color:var(--text-dim)">Algorithm tests for both modules — open this file to run them in the browser.</p>
+    <div id="summary" class="summary">Running…</div>
+    <div id="results"></div>
+  </div>
+
+  <!-- logic under test -->
+  <script src="../js/shared/namespace.js"></script>
+  <script src="../js/module_a/heuristics.js"></script>
+  <script src="../js/module_a/puzzle-model.js"></script>
+  <script src="../js/module_a/solvers.js"></script>
+  <script src="../js/module_b/game-model.js"></script>
+  <script src="../js/module_b/evaluation.js"></script>
+  <script src="../js/module_b/minimax.js"></script>
+  <!-- framework + suites -->
+  <script src="test-framework.js"></script>
+  <script src="puzzle.test.js"></script>
+  <script src="tictactoe.test.js"></script>
+  <script>
+    (function () {
+      var s = App.Test.run();
+      var sum = document.getElementById('summary');
+      sum.className = 'summary ' + (s.failed ? 'fail' : 'pass');
+      sum.textContent = (s.failed ? '✗ ' : '✓ ') + s.passed + '/' + s.total +
+        ' passed' + (s.failed ? ', ' + s.failed + ' failed' : '');
+      var out = document.getElementById('results');
+      s.results.forEach(function (suite) {
+        var div = document.createElement('div');
+        div.className = 'suite';
+        var html = '<h3>' + suite.name + '</h3>';
+        suite.tests.forEach(function (t) {
+          html += '<div class="case ' + (t.ok ? 'ok' : 'bad') + '">' + t.name +
+            (t.ok ? '' : '<span class="err">' + t.error + '</span>') + '</div>';
+        });
+        div.innerHTML = html;
+        out.appendChild(div);
+      });
+    })();
+  </script>
+</body>
+</html>
